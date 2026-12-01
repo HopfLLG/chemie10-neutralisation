@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mol-Rechner · Chemie 10</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&display=swap">
+<style>:root{
+  --paper:#F4EDDF;--paper2:#ECE2CD;--card:#FFFCF6;--white:#FFFFFF;--ink:#3E2A2A;--ink2:#4A3B36;--muted:#7A6A60;--line:#E2D5BE;
+  --blue:#5E8CA8;--mustard:#D3962A;--rose:#C25B7A;--brown:#A67C69;--green:#6F9E5A;--slate:#435D74;
+  --ok:#E3EFD9;--ok-ink:#3F6B2E;--bad:#F7DDE3;--bad-ink:#9A3553;
+  --f-head:"Fredoka","Baloo 2",system-ui,sans-serif;--f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:16px;--shadow:0 2px 0 rgba(74,59,54,.08),0 8px 24px rgba(74,59,54,.07);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;font-family:var(--f-body);font-size:18px;line-height:1.45;color:var(--ink);
+  background:var(--paper);background-image:radial-gradient(1200px 600px at 10% -10%,rgba(255,255,255,.55),transparent 60%),
+  radial-gradient(900px 500px at 110% 20%,rgba(211,150,42,.07),transparent 60%),radial-gradient(800px 600px at 50% 120%,rgba(94,140,168,.07),transparent 60%);}
+h1,h2,h3,.head{font-family:var(--f-head);font-weight:600;color:var(--ink2);line-height:1.15;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+sub,sup{font-size:.68em;line-height:0}
+a{color:var(--slate)}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px max(16px,3vw);background:rgba(255,252,246,.85);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;backdrop-filter:blur(6px)}
+.top .brand{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.top h1{font-size:clamp(20px,2.6vw,28px);flex:1;min-width:200px}
+.top .stars{font-family:var(--f-head);font-size:22px;color:var(--mustard);white-space:nowrap}
+.top .home{font-size:14px;font-weight:700;text-decoration:none;background:var(--paper2);padding:8px 14px;border-radius:99px;color:var(--ink2)}
+main{max-width:1100px;margin:0 auto;padding:20px max(16px,3vw) 60px}
+.screen{display:none;animation:in .35s ease both}.screen.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:20px 22px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--card);border-radius:99px;padding:6px 14px 6px 6px;font-weight:700;
+  font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);box-shadow:var(--shadow)}
+.chip i{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;font-style:normal;font-size:15px}
+.intro{display:grid;gap:18px;grid-template-columns:1.3fr 1fr;align-items:start;margin-top:14px}
+@media (max-width:760px){.intro{grid-template-columns:1fr}}
+.intro h2{font-size:clamp(28px,4vw,40px);margin:10px 0 8px}
+.rules{margin:0;padding:0;list-style:none;counter-reset:r}
+.rules li{counter-increment:r;position:relative;padding:8px 0 8px 46px;border-bottom:1px dashed var(--line)}
+.rules li:last-child{border:0}
+.rules li::before{content:counter(r);position:absolute;left:0;top:6px;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;
+  display:grid;place-items:center;font-family:var(--f-head);font-weight:600}
+.levels{display:grid;gap:12px}
+.lvl{display:flex;gap:14px;align-items:center;text-align:left;border:2px solid transparent;background:var(--card);border-radius:var(--r);
+  padding:14px 16px;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+.lvl:hover{transform:translateY(-2px);border-color:var(--green)}
+.lvl b{font-family:var(--f-head);font-size:20px;font-weight:600;display:block}
+.lvl small{color:var(--muted);font-size:15px}
+.lvl .n{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-head);font-size:22px;color:#fff;background:var(--slate)}
+.lvl .best{margin-left:auto;color:var(--mustard);font-family:var(--f-head);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:13px 22px;font-weight:700;
+  background:var(--green);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.12);transition:transform .1s,filter .15s;min-height:48px}
+.btn:hover{filter:brightness(1.05)}.btn:active{transform:translateY(2px);box-shadow:none}
+.btn.ghost{background:var(--paper2);color:var(--ink2)}.btn.blue{background:var(--blue)}.btn.rose{background:var(--rose)}.btn.mustard{background:var(--mustard)}
+.btn.slate{background:var(--slate)}.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.progress{display:flex;gap:6px;margin:6px 0 16px}
+.progress span{flex:1;height:8px;border-radius:99px;background:var(--line)}
+.progress span.ok{background:var(--green)}.progress span.bad{background:var(--rose)}.progress span.cur{background:var(--mustard)}
+.q{font-family:var(--f-head);font-size:clamp(22px,3vw,30px);font-weight:500;color:var(--ink2);margin:6px 0 16px}
+.opts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.opt{border:2px solid var(--line);background:var(--card);border-radius:var(--r);padding:16px;font-size:20px;font-weight:600;text-align:left;
+  box-shadow:var(--shadow);transition:transform .12s,border-color .12s;min-height:64px}
+.opt:hover{border-color:var(--blue);transform:translateY(-2px)}
+.opt.right{border-color:var(--green);background:var(--ok);color:var(--ok-ink)}.opt.wrong{border-color:var(--rose);background:var(--bad);color:var(--bad-ink)}
+.opt:disabled{cursor:default;transform:none}
+.fb{margin-top:16px;border-radius:var(--r);padding:14px 18px;display:none;gap:14px;align-items:flex-start;font-size:18px}
+.fb.on{display:flex;animation:in .25s ease both}
+.fb.ok{background:var(--ok);color:var(--ok-ink)}.fb.bad{background:var(--bad);color:var(--bad-ink)}
+.fb .ic{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px}
+.fb.ok .ic{background:var(--green)}.fb.bad .ic{background:var(--rose)}
+.fb .txt{flex:1}.fb .btn{margin-left:auto;align-self:center}
+.end{text-align:center;max-width:640px;margin:20px auto}
+.end .big{font-size:64px;color:var(--mustard);letter-spacing:6px;margin:8px 0}
+.end h2{font-size:36px}
+.num{width:150px;font:inherit;font-size:24px;font-weight:700;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--white);
+  color:var(--ink);text-align:center}
+.num.ok{border-color:var(--green);background:var(--ok)}.num.bad{border-color:var(--rose);background:var(--bad)}
+.hint{background:#FFF6E0;border-radius:12px;padding:10px 14px;font-size:16px;color:#7A5410;margin-top:10px}
+.small{font-size:15px;color:var(--muted)}
+.formula{font-family:var(--f-head);font-weight:600}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.confetti i{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.9}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-game="mol">
+<header class="top"><span class="brand">Chemie 10 · UV 10.2</span><h1>⚖️ Mol-Rechner</h1><span class="stars" id="stars" aria-live="polite">★ 0</span>
+<a class="home" href="00_Spiele-Uebersicht.html">Alle Spiele</a></header>
+<main>
+<section class="screen on" id="start"><span class="chip"><i style="background:#A67C69">⚖️</i>DS 7</span>
+<div class="intro"><div class="card"><h2>Wiegen statt Zählen</h2><p style="font-size:20px;margin-top:0">Molare Masse aus dem PSE und das Formeldreieck n = m : M – Schritt für Schritt.</p><ol class="rules"><li>Lies die Atommassen im Mini-PSE ab.</li><li>Wähle die richtige Formel.</li><li>Rechne aus – Komma ist erlaubt.</li></ol></div>
+<div><p class="head" style="font-size:20px;margin:4px 0 10px">Wähle ein Level:</p><div class="levels" id="levels"></div></div></div></section>
+<section class="screen" id="spiel" aria-live="polite"></section>
+<section class="screen" id="ende"></section>
+</main>
+<script>'use strict';
+/* Gemeinsame Helfer für alle Spiele der Reihe UV 10.2 */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+/* Chemie-Schreibweise: H_2O → H<sub>2</sub>O · H_3O^+ · OH^− · SO_4^2− · 10^23 · **fett** */
+function chem(s) {
+  return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/_(\d+)/g, '<sub>$1</sub>')
+    .replace(/\^(\d*[+−-]|\d+)/g, (m, x) => '<sup>' + x.replace('-', '−') + '</sup>');
+}
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const fmt = (x, d = 2) => { const r = Math.round(x * 10 ** d) / 10 ** d; return String(r).replace('.', ','); };
+const parseNum = s => { const t = String(s).trim().replace(/\s/g, '').replace(',', '.'); return t === '' || isNaN(+t) ? NaN : +t; };
+const near = (a, b) => Math.abs(a - b) <= Math.abs(b) * 0.015 + 1e-9;   // 1,5 % relativ (Rundung erlaubt)
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+const G = {
+  key: 'llg-ch10-uv102-' + (document.body.dataset.game || 'spiel'),
+  stars: 0,
+  show(id) { $$('.screen').forEach(s => s.classList.toggle('on', s.id === id)); window.scrollTo(0, 0); },
+  setStars(n) { this.stars = n; const el = $('#stars'); if (el) el.textContent = '★ ' + n; },
+  addStars(n) { this.setStars(this.stars + n); },
+  best(level) { try { return +(localStorage.getItem(this.key + '-' + level) || 0); } catch (e) { return 0; } },
+  saveBest(level, n) { try { if (n > this.best(level)) localStorage.setItem(this.key + '-' + level, n); } catch (e) { } },
+  progress(el, n, i, res) { el.innerHTML = Array.from({ length: n }, (_, k) => `<span class="${res[k] === true ? 'ok' : res[k] === false ? 'bad' : k === i ? 'cur' : ''}"></span>`).join(''); },
+  /* Rückmeldung unter der Aufgabe; resolve beim Klick auf „Weiter“ */
+  feedback(box, ok, html, label = 'Weiter') {
+    return new Promise(res => {
+      box.className = 'fb on ' + (ok ? 'ok' : 'bad');
+      box.innerHTML = `<div class="ic" aria-hidden="true">${ok ? '✓' : '!'}</div><div class="txt">${html}</div><button class="btn ${ok ? '' : 'rose'}">${label} →</button>`;
+      box.setAttribute('role', 'status');
+      const b = box.querySelector('button'); b.focus({ preventScroll: true });
+      b.onclick = () => { box.className = 'fb'; box.innerHTML = ''; res(); };
+    });
+  },
+  confetti(n = 60) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const c = document.createElement('div'); c.className = 'confetti';
+    const cols = ['#5E8CA8', '#D3962A', '#C25B7A', '#6F9E5A', '#A67C69', '#435D74'];
+    for (let i = 0; i < n; i++) { const p = document.createElement('i'); p.style.left = Math.random() * 100 + 'vw'; p.style.background = pick(cols); p.style.animationDelay = Math.random() * .5 + 's'; p.style.animationDuration = 1.2 + Math.random() * 1.2 + 's'; c.appendChild(p); }
+    document.body.appendChild(c); setTimeout(() => c.remove(), 3200);
+  },
+  starsFor(right, total) { const q = right / total; return q >= .9 ? 3 : q >= .7 ? 2 : q >= .5 ? 1 : 0; },
+  endScreen({ title, text, stars, max = 3, level, again, next }) {
+    const el = $('#ende');
+    if (level != null) this.saveBest(level, stars);
+    el.innerHTML = `<div class="end card"><div class="chip"><i>★</i>Ergebnis</div><h2 style="margin-top:12px">${title}</h2>
+      <div class="big" aria-label="${stars} von ${max} Sternen">${'★'.repeat(stars)}<span style="color:var(--line)">${'★'.repeat(Math.max(0, max - stars))}</span></div>
+      <p>${text}</p><div class="row" style="justify-content:center;margin-top:16px">
+      <button class="btn ghost" id="e-menu">Zur Auswahl</button><button class="btn" id="e-again">Nochmal</button>
+      ${next ? '<button class="btn blue" id="e-next">Nächstes Level →</button>' : ''}</div></div>`;
+    this.show('ende');
+    if (stars >= 2) this.confetti();
+    $('#e-menu').onclick = () => { renderMenu(); G.show('start'); };
+    $('#e-again').onclick = again;
+    if (next) $('#e-next').onclick = next;
+  },
+  /* Level-Auswahl rendern: levels = [{n,title,sub,start}] */
+  menu(levels) {
+    const box = $('#levels');
+    box.innerHTML = levels.map((l, i) => `<button class="lvl" data-i="${i}"><span class="n" style="background:${l.color || 'var(--slate)'}">${l.n}</span>
+      <span><b>${esc(l.title)}</b><small>${chem(l.sub)}</small></span><span class="best" aria-label="Bestwert">${'★'.repeat(this.best(l.n))}</span></button>`).join('');
+    $$('.lvl', box).forEach(b => b.onclick = () => levels[+b.dataset.i].start());
+  },
+};
+/* Zahleneingabe mit Prüfung: liefert Promise<boolean erstversuch> */
+function askNumber(box, { label, unit = '', answer, tol, hint, tries = 2, prefill }) {
+  return new Promise(res => {
+    const id = 'n' + Math.random().toString(36).slice(2, 7);
+    box.innerHTML = `<label for="${id}" style="display:block;font-weight:700;margin-bottom:6px">${label}</label>
+      <div class="row"><input class="num" id="${id}" inputmode="decimal" autocomplete="off" value="${prefill ?? ''}"><span class="formula" style="font-size:22px">${chem(unit)}</span>
+      <button class="btn blue">Prüfen</button></div><div class="hint" hidden></div>`;
+    const inp = box.querySelector('input'), btn = box.querySelector('button'), h = box.querySelector('.hint');
+    let n = 0;
+    const check = () => {
+      const v = parseNum(inp.value);
+      if (isNaN(v)) { h.hidden = false; h.innerHTML = 'Bitte eine Zahl eingeben (Komma ist erlaubt).'; return; }
+      n++;
+      const ok = tol != null ? Math.abs(v - answer) <= tol : near(v, answer);
+      inp.classList.toggle('ok', ok); inp.classList.toggle('bad', !ok);
+      if (ok) { btn.disabled = inp.disabled = true; h.hidden = true; res(n === 1); }
+      else if (n >= tries) { btn.disabled = inp.disabled = true; h.hidden = false; h.innerHTML = `Richtig wäre: <b>${fmt(answer, 4)} ${chem(unit)}</b>${hint ? '<br>' + hint : ''}`; setTimeout(() => res(false), 50); }
+      else { h.hidden = false; h.innerHTML = hint ? 'Noch nicht. Tipp: ' + hint : 'Noch nicht – prüfe deine Rechnung.'; inp.select(); }
+    };
+    btn.onclick = check; inp.onkeydown = e => { if (e.key === 'Enter') check(); };
+    setTimeout(() => inp.focus({ preventScroll: true }), 60);
+  });
+}
+/* Auswahl-Buttons: Promise<{i, ok}> */
+function askChoice(box, options, correct, { cols } = {}) {
+  return new Promise(res => {
+    box.innerHTML = `<div class="opts" ${cols ? `style="grid-template-columns:repeat(${cols},1fr)"` : ''}>` +
+      options.map((o, i) => `<button class="opt" data-i="${i}">${chem(o)}</button>`).join('') + '</div>';
+    $$('.opt', box).forEach(b => b.onclick = () => {
+      const i = +b.dataset.i, ok = i === correct;
+      $$('.opt', box).forEach(x => { x.disabled = true; if (+x.dataset.i === correct) x.classList.add('right'); });
+      if (!ok) b.classList.add('wrong');
+      res({ i, ok });
+    });
+  });
+}
+/* Universalindikator-Farbe für pH 0–14 */
+const UI_COL = ['#B71C1C', '#D32F2F', '#E53935', '#F4511E', '#FB8C00', '#FDD835', '#C0CA33', '#7CB342', '#43A047', '#00897B', '#039BE5', '#1E88E5', '#3949AB', '#5E35B1', '#4A148C'];
+function uiColor(ph) { const p = Math.max(0, Math.min(14, ph)), a = Math.floor(p), b = Math.min(14, a + 1), t = p - a; return mix(UI_COL[a], UI_COL[b], t); }
+function mix(c1, c2, t) { const h = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)); const A = h(c1), B = h(c2); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); }
+</script>
+<script>/* Spiel 6: Mol-Rechner – molare Masse, n = m : M, m = n · M (SB S. 332–335) */
+const AM = { H: 1, C: 12, N: 14, O: 16, Na: 23, Mg: 24.3, S: 32, Cl: 35.5, K: 39, Ca: 40 };
+const STOFFE = [
+  ['Wasser', 'H_2O', { H: 2, O: 1 }], ['Chlorwasserstoff', 'HCl', { H: 1, Cl: 1 }], ['Natriumhydroxid', 'NaOH', { Na: 1, O: 1, H: 1 }],
+  ['Kaliumhydroxid', 'KOH', { K: 1, O: 1, H: 1 }], ['Natriumchlorid', 'NaCl', { Na: 1, Cl: 1 }], ['Kohlenstoffdioxid', 'CO_2', { C: 1, O: 2 }],
+  ['Ammoniak', 'NH_3', { N: 1, H: 3 }], ['Calciumhydroxid', 'Ca(OH)_2', { Ca: 1, O: 2, H: 2 }], ['Schwefelsäure', 'H_2SO_4', { H: 2, S: 1, O: 4 }],
+  ['Kaliumchlorid', 'KCl', { K: 1, Cl: 1 }]];
+const M = s => +Object.entries(s[2]).reduce((a, [e, k]) => a + AM[e] * k, 0).toFixed(1);
+
+function renderMenu() {
+  G.menu([
+    { n: 1, title: 'Molare Masse bauen', sub: 'M aus dem PSE zusammenrechnen', color: 'var(--brown)', start: () => play(1) },
+    { n: 2, title: 'Wie viel mol? n = m : M', sub: 'Formel wählen, dann rechnen', color: 'var(--blue)', start: () => play(2) },
+    { n: 3, title: 'Wie viel Gramm? m = n · M', sub: 'Rückwärts rechnen', color: 'var(--slate)', start: () => play(3) }]);
+}
+const pse = `<div class="card" style="padding:12px 16px"><b class="small" style="letter-spacing:.08em">MINI-PSE · Atommassen in u</b>
+  <div class="row" style="gap:8px;margin-top:8px">${Object.entries(AM).map(([e, m]) => `<span style="background:var(--paper2);border-radius:10px;padding:6px 10px;font-weight:700">
+  <span class="formula" style="font-size:20px">${e}</span> ${fmt(m, 1)}</span>`).join('')}</div></div>`;
+const tri = (top, l, r) => `<svg viewBox="0 0 200 170" width="170" aria-label="Formeldreieck ${top} = ${l} · ${r}"><path d="M100 8 L192 162 L8 162 Z" fill="#FFFCF6" stroke="#A67C69" stroke-width="5"/>
+  <line x1="52" y1="92" x2="148" y2="92" stroke="#A67C69" stroke-width="4"/><line x1="100" y1="92" x2="100" y2="162" stroke="#A67C69" stroke-width="4"/>
+  <text x="100" y="78" font-size="36" text-anchor="middle" font-family="Fredoka" fill="#4A3B36">${top}</text>
+  <text x="68" y="140" font-size="34" text-anchor="middle" font-family="Fredoka" fill="#4A3B36">${l}</text><text x="132" y="140" font-size="34" text-anchor="middle" font-family="Fredoka" fill="#4A3B36">${r}</text></svg>`;
+
+function task(level) {
+  const s = pick(STOFFE), m0 = M(s);
+  if (level === 1) return { s, m0 };
+  const n = pick([0.5, 1, 2, 0.25, 0.1, 3]);
+  return { s, m0, n, m: +(n * m0).toFixed(2) };
+}
+
+async function play(level) {
+  const rounds = level === 1 ? 5 : 6, res = [];
+  let right = 0;
+  G.show('spiel');
+  const used = new Set();
+  for (let r = 0; r < rounds; r++) {
+    let t; do { t = task(level); } while (used.has(t.s[1]) && used.size < STOFFE.length); used.add(t.s[1]);
+    const [name, f, comp] = t.s;
+    $('#spiel').innerHTML = `<div class="progress"></div>${pse}<div class="card" style="margin-top:14px" id="box"></div><div class="fb" id="fb"></div>`;
+    G.progress($('.progress'), rounds, r, res);
+    const box = $('#box');
+    let ok = true;
+    if (level === 1) {
+      const parts = Object.entries(comp);
+      box.innerHTML = `<p class="q">Wie groß ist die molare Masse von <b>${esc(name)}</b> <span class="formula">${chem(f)}</span>?</p>
+        <table style="border-collapse:collapse;font-size:20px">${parts.map(([e, k], i) => `<tr><td style="padding:6px 12px" class="formula">${k} × ${e}</td>
+        <td style="padding:6px 12px">= ${k} × <span id="am${i}"></span></td></tr>`).join('')}</table><div id="sum" style="margin-top:12px"></div>`;
+      for (let i = 0; i < parts.length; i++) {
+        const [e, k] = parts[i]; const slot = $('#am' + i); slot.innerHTML = '<span id="q' + i + '"></span>';
+        const okI = await askNumber($('#q' + i), { label: `Atommasse von ${e} (aus dem Mini-PSE):`, unit: 'u', answer: AM[e], tol: 0.05 });
+        ok = ok && okI; slot.innerHTML = `<b>${fmt(AM[e], 1)}</b> = <b>${fmt(AM[e] * k, 1)}</b>`;
+      }
+      const okS = await askNumber($('#sum'), { label: 'Jetzt alles addieren: M = ', unit: 'g/mol', answer: t.m0, tol: 0.06, hint: parts.map(([e, k]) => fmt(AM[e] * k, 1)).join(' + ') + ' = ' + fmt(t.m0, 1) });
+      ok = ok && okS;
+      res.push(ok); if (ok) right++;
+      await G.feedback($('#fb'), ok, `M(${chem(f)}) = <b>${fmt(t.m0, 1)} g/mol</b>. 1 mol ${esc(name)} wiegt ${fmt(t.m0, 1)} g.`);
+      continue;
+    }
+    const want = level === 2 ? 'n' : 'm';
+    const q = level === 2 ? `Wie viel mol sind <b>${fmt(t.m)} g</b> ${esc(name)} <span class="formula">${chem(f)}</span>? (M = ${fmt(t.m0, 1)} g/mol)`
+      : `Wie viel Gramm ${esc(name)} <span class="formula">${chem(f)}</span> brauchst du für <b>${fmt(t.n)} mol</b>? (M = ${fmt(t.m0, 1)} g/mol)`;
+    box.innerHTML = `<p class="q">${q}</p><div class="row" style="align-items:flex-start;gap:24px"><div>${tri('m', 'n', 'M')}</div>
+      <div style="flex:1;min-width:240px"><p style="font-weight:700;margin:0 0 8px">Schritt 1: Welche Formel brauchst du? (Halte ${want} im Dreieck zu.)</p><div id="f"></div><div id="calc" style="margin-top:14px"></div></div></div>`;
+    const forms = level === 2 ? ['n = m : M', 'n = m · M', 'n = M : m'] : ['m = n · M', 'm = n : M', 'm = M : n'];
+    const order = shuffle([0, 1, 2]);
+    const { ok: okF } = await askChoice($('#f'), order.map(i => forms[i]), order.indexOf(0), { cols: 3 });
+    const ans = level === 2 ? t.n : t.m;
+    const okN = await askNumber($('#calc'), { label: `Schritt 2: Rechne aus. ${level === 2 ? `n = ${fmt(t.m)} g : ${fmt(t.m0, 1)} g/mol =` : `m = ${fmt(t.n)} mol · ${fmt(t.m0, 1)} g/mol =`}`,
+      unit: level === 2 ? 'mol' : 'g', answer: ans, tol: Math.max(0.011, ans * 0.012), hint: 'Taschenrechner benutzen! Das Komma darfst du als Komma tippen.' });
+    ok = okF && okN; res.push(ok); if (ok) right++;
+    await G.feedback($('#fb'), ok, level === 2 ? `n = m : M = ${fmt(t.m)} g : ${fmt(t.m0, 1)} g/mol = <b>${fmt(t.n)} mol</b>`
+      : `m = n · M = ${fmt(t.n)} mol · ${fmt(t.m0, 1)} g/mol = <b>${fmt(t.m)} g</b>`);
+  }
+  const st = G.starsFor(right, rounds); G.addStars(st);
+  G.endScreen({ title: `${right} von ${rounds} ohne Fehler`, text: 'Formeldreieck: m oben, n und M unten. n = m : M · m = n · M.', stars: st, level,
+    again: () => play(level), next: level < 3 ? () => play(level + 1) : null });
+}
+renderMenu();
+</script>
+</body>
+</html>

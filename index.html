@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Spiele · Chemie 10 · UV 10.2</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&display=swap"><style>:root{
+  --paper:#F4EDDF;--paper2:#ECE2CD;--card:#FFFCF6;--white:#FFFFFF;--ink:#3E2A2A;--ink2:#4A3B36;--muted:#7A6A60;--line:#E2D5BE;
+  --blue:#5E8CA8;--mustard:#D3962A;--rose:#C25B7A;--brown:#A67C69;--green:#6F9E5A;--slate:#435D74;
+  --ok:#E3EFD9;--ok-ink:#3F6B2E;--bad:#F7DDE3;--bad-ink:#9A3553;
+  --f-head:"Fredoka","Baloo 2",system-ui,sans-serif;--f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:16px;--shadow:0 2px 0 rgba(74,59,54,.08),0 8px 24px rgba(74,59,54,.07);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;font-family:var(--f-body);font-size:18px;line-height:1.45;color:var(--ink);
+  background:var(--paper);background-image:radial-gradient(1200px 600px at 10% -10%,rgba(255,255,255,.55),transparent 60%),
+  radial-gradient(900px 500px at 110% 20%,rgba(211,150,42,.07),transparent 60%),radial-gradient(800px 600px at 50% 120%,rgba(94,140,168,.07),transparent 60%);}
+h1,h2,h3,.head{font-family:var(--f-head);font-weight:600;color:var(--ink2);line-height:1.15;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+sub,sup{font-size:.68em;line-height:0}
+a{color:var(--slate)}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px max(16px,3vw);background:rgba(255,252,246,.85);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;backdrop-filter:blur(6px)}
+.top .brand{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.top h1{font-size:clamp(20px,2.6vw,28px);flex:1;min-width:200px}
+.top .stars{font-family:var(--f-head);font-size:22px;color:var(--mustard);white-space:nowrap}
+.top .home{font-size:14px;font-weight:700;text-decoration:none;background:var(--paper2);padding:8px 14px;border-radius:99px;color:var(--ink2)}
+main{max-width:1100px;margin:0 auto;padding:20px max(16px,3vw) 60px}
+.screen{display:none;animation:in .35s ease both}.screen.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:20px 22px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--card);border-radius:99px;padding:6px 14px 6px 6px;font-weight:700;
+  font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);box-shadow:var(--shadow)}
+.chip i{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;font-style:normal;font-size:15px}
+.intro{display:grid;gap:18px;grid-template-columns:1.3fr 1fr;align-items:start;margin-top:14px}
+@media (max-width:760px){.intro{grid-template-columns:1fr}}
+.intro h2{font-size:clamp(28px,4vw,40px);margin:10px 0 8px}
+.rules{margin:0;padding:0;list-style:none;counter-reset:r}
+.rules li{counter-increment:r;position:relative;padding:8px 0 8px 46px;border-bottom:1px dashed var(--line)}
+.rules li:last-child{border:0}
+.rules li::before{content:counter(r);position:absolute;left:0;top:6px;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;
+  display:grid;place-items:center;font-family:var(--f-head);font-weight:600}
+.levels{display:grid;gap:12px}
+.lvl{display:flex;gap:14px;align-items:center;text-align:left;border:2px solid transparent;background:var(--card);border-radius:var(--r);
+  padding:14px 16px;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+.lvl:hover{transform:translateY(-2px);border-color:var(--green)}
+.lvl b{font-family:var(--f-head);font-size:20px;font-weight:600;display:block}
+.lvl small{color:var(--muted);font-size:15px}
+.lvl .n{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-head);font-size:22px;color:#fff;background:var(--slate)}
+.lvl .best{margin-left:auto;color:var(--mustard);font-family:var(--f-head);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:13px 22px;font-weight:700;
+  background:var(--green);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.12);transition:transform .1s,filter .15s;min-height:48px}
+.btn:hover{filter:brightness(1.05)}.btn:active{transform:translateY(2px);box-shadow:none}
+.btn.ghost{background:var(--paper2);color:var(--ink2)}.btn.blue{background:var(--blue)}.btn.rose{background:var(--rose)}.btn.mustard{background:var(--mustard)}
+.btn.slate{background:var(--slate)}.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.progress{display:flex;gap:6px;margin:6px 0 16px}
+.progress span{flex:1;height:8px;border-radius:99px;background:var(--line)}
+.progress span.ok{background:var(--green)}.progress span.bad{background:var(--rose)}.progress span.cur{background:var(--mustard)}
+.q{font-family:var(--f-head);font-size:clamp(22px,3vw,30px);font-weight:500;color:var(--ink2);margin:6px 0 16px}
+.opts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.opt{border:2px solid var(--line);background:var(--card);border-radius:var(--r);padding:16px;font-size:20px;font-weight:600;text-align:left;
+  box-shadow:var(--shadow);transition:transform .12s,border-color .12s;min-height:64px}
+.opt:hover{border-color:var(--blue);transform:translateY(-2px)}
+.opt.right{border-color:var(--green);background:var(--ok);color:var(--ok-ink)}.opt.wrong{border-color:var(--rose);background:var(--bad);color:var(--bad-ink)}
+.opt:disabled{cursor:default;transform:none}
+.fb{margin-top:16px;border-radius:var(--r);padding:14px 18px;display:none;gap:14px;align-items:flex-start;font-size:18px}
+.fb.on{display:flex;animation:in .25s ease both}
+.fb.ok{background:var(--ok);color:var(--ok-ink)}.fb.bad{background:var(--bad);color:var(--bad-ink)}
+.fb .ic{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px}
+.fb.ok .ic{background:var(--green)}.fb.bad .ic{background:var(--rose)}
+.fb .txt{flex:1}.fb .btn{margin-left:auto;align-self:center}
+.end{text-align:center;max-width:640px;margin:20px auto}
+.end .big{font-size:64px;color:var(--mustard);letter-spacing:6px;margin:8px 0}
+.end h2{font-size:36px}
+.num{width:150px;font:inherit;font-size:24px;font-weight:700;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--white);
+  color:var(--ink);text-align:center}
+.num.ok{border-color:var(--green);background:var(--ok)}.num.bad{border-color:var(--rose);background:var(--bad)}
+.hint{background:#FFF6E0;border-radius:12px;padding:10px 14px;font-size:16px;color:#7A5410;margin-top:10px}
+.small{font-size:15px;color:var(--muted)}
+.formula{font-family:var(--f-head);font-weight:600}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.confetti i{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.9}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:16px}
+.tile{display:flex;gap:16px;align-items:center;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:16px 18px;text-decoration:none;color:var(--ink);
+  transition:transform .15s}.tile:hover{transform:translateY(-3px)}.tile b{display:block;font-family:var(--f-head);font-weight:600;font-size:21px;color:var(--ink2)}
+.tile small{color:var(--muted);font-size:15px}.tile .ic{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:28px;color:#fff}
+.tile.alt{background:var(--paper2)}</style></head>
+<body><header class="top"><span class="brand">Chemie 10 · UV 10.2</span><h1>Spiele: Saure und alkalische Lösungen reagieren</h1></header>
+<main><p style="font-size:20px">Neun Spiele zur Reihe – vom pH-Wert bis zur Titration. Tippe auf ein Spiel. Deine Sterne werden auf diesem Gerät gespeichert.</p>
+<div class="grid"><a class="tile" href="01_pH-Sortierer.html"><span class="ic" style="background:#D3962A">💧</span>
+      <span><b>pH-Sortierer</b><small>DS 1 · Wie sauer ist das?</small></span></a><a class="tile" href="02_Verduennungs-Treppe.html"><span class="ic" style="background:#D3962A">🪜</span>
+      <span><b>Verdünnungs-Treppe</b><small>DS 2 · 10-mal verdünnt = pH + 1</small></span></a><a class="tile" href="03_Protonen-Pingpong.html"><span class="ic" style="background:#5E8CA8">🏓</span>
+      <span><b>Protonen-Pingpong</b><small>DS 3–4 · Wer gibt, wer nimmt?</small></span></a><a class="tile" href="04_Neutralisations-Labor.html"><span class="ic" style="background:#C25B7A">⚗️</span>
+      <span><b>Neutralisations-Labor</b><small>DS 5 · Tropfe genau bis Grün!</small></span></a><a class="tile" href="05_Salz-Memory.html"><span class="ic" style="background:#C25B7A">🧂</span>
+      <span><b>Salz-Memory</b><small>DS 6 · Säure + Lauge → Salz</small></span></a><a class="tile" href="06_Mol-Rechner.html"><span class="ic" style="background:#A67C69">⚖️</span>
+      <span><b>Mol-Rechner</b><small>DS 7 · Wiegen statt Zählen</small></span></a><a class="tile" href="07_Konzentrations-Rallye.html"><span class="ic" style="background:#A67C69">🚗</span>
+      <span><b>Konzentrations-Rallye</b><small>DS 8 · c = n : V</small></span></a><a class="tile" href="08_Titrations-Simulator.html"><span class="ic" style="background:#6F9E5A">🧪</span>
+      <span><b>Titrations-Simulator</b><small>DS 9–10 · Tropfen für Tropfen</small></span></a><a class="tile" href="09_Escape_Labor-Alarm.html"><span class="ic" style="background:#435D74">🚨</span>
+      <span><b>Escape: Labor-Alarm</b><small>DS 11 · Rettet das Labor!</small></span></a></div><h2 style="margin-top:30px;font-size:24px">Außerdem</h2><div class="grid"><a class="tile alt" href="../../SB/S%C3%A4uren/10-Broensted/10-Broensted.html"><span class="ic" style="background:#7A6A60">↗</span><span><b>Brønsted im Videovergleich</b><small>DS 3 · vorhandene Lernseite</small></span></a><a class="tile alt" href="10_Escape_Alarm-im-Hallenbad.html"><span class="ic" style="background:#7A6A60">↗</span><span><b>Escape Room „Alarm im Hallenbad“</b><small>Wiederholung UV 10.1 · online, ohne Moodle</small></span></a><a class="tile alt" href="../../SoMiNo/Selbsteinsch%C3%A4tzung-Chemie-10-Quiz.html"><span class="ic" style="background:#7A6A60">↗</span><span><b>Selbsteinschätzung Chemie 10</b><small>DS 11 · Ziel erreicht?</small></span></a></div>
+<p class="small" style="margin-top:30px">Landrat-Lucas-Gymnasium Leverkusen · Chemie 10 · Grundlage: C.C.Buchner Chemie NRW, Kap. 8.3–8.5</p></main></body></html>

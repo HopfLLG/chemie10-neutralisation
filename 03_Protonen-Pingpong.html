@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Protonen-Pingpong · Chemie 10</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&display=swap">
+<style>:root{
+  --paper:#F4EDDF;--paper2:#ECE2CD;--card:#FFFCF6;--white:#FFFFFF;--ink:#3E2A2A;--ink2:#4A3B36;--muted:#7A6A60;--line:#E2D5BE;
+  --blue:#5E8CA8;--mustard:#D3962A;--rose:#C25B7A;--brown:#A67C69;--green:#6F9E5A;--slate:#435D74;
+  --ok:#E3EFD9;--ok-ink:#3F6B2E;--bad:#F7DDE3;--bad-ink:#9A3553;
+  --f-head:"Fredoka","Baloo 2",system-ui,sans-serif;--f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:16px;--shadow:0 2px 0 rgba(74,59,54,.08),0 8px 24px rgba(74,59,54,.07);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;font-family:var(--f-body);font-size:18px;line-height:1.45;color:var(--ink);
+  background:var(--paper);background-image:radial-gradient(1200px 600px at 10% -10%,rgba(255,255,255,.55),transparent 60%),
+  radial-gradient(900px 500px at 110% 20%,rgba(211,150,42,.07),transparent 60%),radial-gradient(800px 600px at 50% 120%,rgba(94,140,168,.07),transparent 60%);}
+h1,h2,h3,.head{font-family:var(--f-head);font-weight:600;color:var(--ink2);line-height:1.15;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+sub,sup{font-size:.68em;line-height:0}
+a{color:var(--slate)}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px max(16px,3vw);background:rgba(255,252,246,.85);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;backdrop-filter:blur(6px)}
+.top .brand{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.top h1{font-size:clamp(20px,2.6vw,28px);flex:1;min-width:200px}
+.top .stars{font-family:var(--f-head);font-size:22px;color:var(--mustard);white-space:nowrap}
+.top .home{font-size:14px;font-weight:700;text-decoration:none;background:var(--paper2);padding:8px 14px;border-radius:99px;color:var(--ink2)}
+main{max-width:1100px;margin:0 auto;padding:20px max(16px,3vw) 60px}
+.screen{display:none;animation:in .35s ease both}.screen.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:20px 22px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--card);border-radius:99px;padding:6px 14px 6px 6px;font-weight:700;
+  font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);box-shadow:var(--shadow)}
+.chip i{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;font-style:normal;font-size:15px}
+.intro{display:grid;gap:18px;grid-template-columns:1.3fr 1fr;align-items:start;margin-top:14px}
+@media (max-width:760px){.intro{grid-template-columns:1fr}}
+.intro h2{font-size:clamp(28px,4vw,40px);margin:10px 0 8px}
+.rules{margin:0;padding:0;list-style:none;counter-reset:r}
+.rules li{counter-increment:r;position:relative;padding:8px 0 8px 46px;border-bottom:1px dashed var(--line)}
+.rules li:last-child{border:0}
+.rules li::before{content:counter(r);position:absolute;left:0;top:6px;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;
+  display:grid;place-items:center;font-family:var(--f-head);font-weight:600}
+.levels{display:grid;gap:12px}
+.lvl{display:flex;gap:14px;align-items:center;text-align:left;border:2px solid transparent;background:var(--card);border-radius:var(--r);
+  padding:14px 16px;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+.lvl:hover{transform:translateY(-2px);border-color:var(--green)}
+.lvl b{font-family:var(--f-head);font-size:20px;font-weight:600;display:block}
+.lvl small{color:var(--muted);font-size:15px}
+.lvl .n{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-head);font-size:22px;color:#fff;background:var(--slate)}
+.lvl .best{margin-left:auto;color:var(--mustard);font-family:var(--f-head);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:13px 22px;font-weight:700;
+  background:var(--green);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.12);transition:transform .1s,filter .15s;min-height:48px}
+.btn:hover{filter:brightness(1.05)}.btn:active{transform:translateY(2px);box-shadow:none}
+.btn.ghost{background:var(--paper2);color:var(--ink2)}.btn.blue{background:var(--blue)}.btn.rose{background:var(--rose)}.btn.mustard{background:var(--mustard)}
+.btn.slate{background:var(--slate)}.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.progress{display:flex;gap:6px;margin:6px 0 16px}
+.progress span{flex:1;height:8px;border-radius:99px;background:var(--line)}
+.progress span.ok{background:var(--green)}.progress span.bad{background:var(--rose)}.progress span.cur{background:var(--mustard)}
+.q{font-family:var(--f-head);font-size:clamp(22px,3vw,30px);font-weight:500;color:var(--ink2);margin:6px 0 16px}
+.opts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.opt{border:2px solid var(--line);background:var(--card);border-radius:var(--r);padding:16px;font-size:20px;font-weight:600;text-align:left;
+  box-shadow:var(--shadow);transition:transform .12s,border-color .12s;min-height:64px}
+.opt:hover{border-color:var(--blue);transform:translateY(-2px)}
+.opt.right{border-color:var(--green);background:var(--ok);color:var(--ok-ink)}.opt.wrong{border-color:var(--rose);background:var(--bad);color:var(--bad-ink)}
+.opt:disabled{cursor:default;transform:none}
+.fb{margin-top:16px;border-radius:var(--r);padding:14px 18px;display:none;gap:14px;align-items:flex-start;font-size:18px}
+.fb.on{display:flex;animation:in .25s ease both}
+.fb.ok{background:var(--ok);color:var(--ok-ink)}.fb.bad{background:var(--bad);color:var(--bad-ink)}
+.fb .ic{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px}
+.fb.ok .ic{background:var(--green)}.fb.bad .ic{background:var(--rose)}
+.fb .txt{flex:1}.fb .btn{margin-left:auto;align-self:center}
+.end{text-align:center;max-width:640px;margin:20px auto}
+.end .big{font-size:64px;color:var(--mustard);letter-spacing:6px;margin:8px 0}
+.end h2{font-size:36px}
+.num{width:150px;font:inherit;font-size:24px;font-weight:700;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--white);
+  color:var(--ink);text-align:center}
+.num.ok{border-color:var(--green);background:var(--ok)}.num.bad{border-color:var(--rose);background:var(--bad)}
+.hint{background:#FFF6E0;border-radius:12px;padding:10px 14px;font-size:16px;color:#7A5410;margin-top:10px}
+.small{font-size:15px;color:var(--muted)}
+.formula{font-family:var(--f-head);font-weight:600}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.confetti i{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.9}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-game="proton">
+<header class="top"><span class="brand">Chemie 10 · UV 10.2</span><h1>🏓 Protonen-Pingpong</h1><span class="stars" id="stars" aria-live="polite">★ 0</span>
+<a class="home" href="00_Spiele-Uebersicht.html">Alle Spiele</a></header>
+<main>
+<section class="screen on" id="start"><span class="chip"><i style="background:#5E8CA8">🏓</i>DS 3–4</span>
+<div class="intro"><div class="card"><h2>Wer gibt, wer nimmt?</h2><p style="font-size:20px;margin-top:0">Säuren geben Protonen ab, Basen nehmen sie auf. Das Proton fliegt!</p><ol class="rules"><li>Tippe auf das Teilchen, das das Proton H⁺ abgibt.</li><li>Ab Level 2 auch den Akzeptor.</li><li>Level 3: die Produkte vorhersagen.</li></ol></div>
+<div><p class="head" style="font-size:20px;margin:4px 0 10px">Wähle ein Level:</p><div class="levels" id="levels"></div></div></div></section>
+<section class="screen" id="spiel" aria-live="polite"></section>
+<section class="screen" id="ende"></section>
+</main>
+<script>'use strict';
+/* Gemeinsame Helfer für alle Spiele der Reihe UV 10.2 */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+/* Chemie-Schreibweise: H_2O → H<sub>2</sub>O · H_3O^+ · OH^− · SO_4^2− · 10^23 · **fett** */
+function chem(s) {
+  return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/_(\d+)/g, '<sub>$1</sub>')
+    .replace(/\^(\d*[+−-]|\d+)/g, (m, x) => '<sup>' + x.replace('-', '−') + '</sup>');
+}
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const fmt = (x, d = 2) => { const r = Math.round(x * 10 ** d) / 10 ** d; return String(r).replace('.', ','); };
+const parseNum = s => { const t = String(s).trim().replace(/\s/g, '').replace(',', '.'); return t === '' || isNaN(+t) ? NaN : +t; };
+const near = (a, b) => Math.abs(a - b) <= Math.abs(b) * 0.015 + 1e-9;   // 1,5 % relativ (Rundung erlaubt)
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+const G = {
+  key: 'llg-ch10-uv102-' + (document.body.dataset.game || 'spiel'),
+  stars: 0,
+  show(id) { $$('.screen').forEach(s => s.classList.toggle('on', s.id === id)); window.scrollTo(0, 0); },
+  setStars(n) { this.stars = n; const el = $('#stars'); if (el) el.textContent = '★ ' + n; },
+  addStars(n) { this.setStars(this.stars + n); },
+  best(level) { try { return +(localStorage.getItem(this.key + '-' + level) || 0); } catch (e) { return 0; } },
+  saveBest(level, n) { try { if (n > this.best(level)) localStorage.setItem(this.key + '-' + level, n); } catch (e) { } },
+  progress(el, n, i, res) { el.innerHTML = Array.from({ length: n }, (_, k) => `<span class="${res[k] === true ? 'ok' : res[k] === false ? 'bad' : k === i ? 'cur' : ''}"></span>`).join(''); },
+  /* Rückmeldung unter der Aufgabe; resolve beim Klick auf „Weiter“ */
+  feedback(box, ok, html, label = 'Weiter') {
+    return new Promise(res => {
+      box.className = 'fb on ' + (ok ? 'ok' : 'bad');
+      box.innerHTML = `<div class="ic" aria-hidden="true">${ok ? '✓' : '!'}</div><div class="txt">${html}</div><button class="btn ${ok ? '' : 'rose'}">${label} →</button>`;
+      box.setAttribute('role', 'status');
+      const b = box.querySelector('button'); b.focus({ preventScroll: true });
+      b.onclick = () => { box.className = 'fb'; box.innerHTML = ''; res(); };
+    });
+  },
+  confetti(n = 60) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const c = document.createElement('div'); c.className = 'confetti';
+    const cols = ['#5E8CA8', '#D3962A', '#C25B7A', '#6F9E5A', '#A67C69', '#435D74'];
+    for (let i = 0; i < n; i++) { const p = document.createElement('i'); p.style.left = Math.random() * 100 + 'vw'; p.style.background = pick(cols); p.style.animationDelay = Math.random() * .5 + 's'; p.style.animationDuration = 1.2 + Math.random() * 1.2 + 's'; c.appendChild(p); }
+    document.body.appendChild(c); setTimeout(() => c.remove(), 3200);
+  },
+  starsFor(right, total) { const q = right / total; return q >= .9 ? 3 : q >= .7 ? 2 : q >= .5 ? 1 : 0; },
+  endScreen({ title, text, stars, max = 3, level, again, next }) {
+    const el = $('#ende');
+    if (level != null) this.saveBest(level, stars);
+    el.innerHTML = `<div class="end card"><div class="chip"><i>★</i>Ergebnis</div><h2 style="margin-top:12px">${title}</h2>
+      <div class="big" aria-label="${stars} von ${max} Sternen">${'★'.repeat(stars)}<span style="color:var(--line)">${'★'.repeat(Math.max(0, max - stars))}</span></div>
+      <p>${text}</p><div class="row" style="justify-content:center;margin-top:16px">
+      <button class="btn ghost" id="e-menu">Zur Auswahl</button><button class="btn" id="e-again">Nochmal</button>
+      ${next ? '<button class="btn blue" id="e-next">Nächstes Level →</button>' : ''}</div></div>`;
+    this.show('ende');
+    if (stars >= 2) this.confetti();
+    $('#e-menu').onclick = () => { renderMenu(); G.show('start'); };
+    $('#e-again').onclick = again;
+    if (next) $('#e-next').onclick = next;
+  },
+  /* Level-Auswahl rendern: levels = [{n,title,sub,start}] */
+  menu(levels) {
+    const box = $('#levels');
+    box.innerHTML = levels.map((l, i) => `<button class="lvl" data-i="${i}"><span class="n" style="background:${l.color || 'var(--slate)'}">${l.n}</span>
+      <span><b>${esc(l.title)}</b><small>${chem(l.sub)}</small></span><span class="best" aria-label="Bestwert">${'★'.repeat(this.best(l.n))}</span></button>`).join('');
+    $$('.lvl', box).forEach(b => b.onclick = () => levels[+b.dataset.i].start());
+  },
+};
+/* Zahleneingabe mit Prüfung: liefert Promise<boolean erstversuch> */
+function askNumber(box, { label, unit = '', answer, tol, hint, tries = 2, prefill }) {
+  return new Promise(res => {
+    const id = 'n' + Math.random().toString(36).slice(2, 7);
+    box.innerHTML = `<label for="${id}" style="display:block;font-weight:700;margin-bottom:6px">${label}</label>
+      <div class="row"><input class="num" id="${id}" inputmode="decimal" autocomplete="off" value="${prefill ?? ''}"><span class="formula" style="font-size:22px">${chem(unit)}</span>
+      <button class="btn blue">Prüfen</button></div><div class="hint" hidden></div>`;
+    const inp = box.querySelector('input'), btn = box.querySelector('button'), h = box.querySelector('.hint');
+    let n = 0;
+    const check = () => {
+      const v = parseNum(inp.value);
+      if (isNaN(v)) { h.hidden = false; h.innerHTML = 'Bitte eine Zahl eingeben (Komma ist erlaubt).'; return; }
+      n++;
+      const ok = tol != null ? Math.abs(v - answer) <= tol : near(v, answer);
+      inp.classList.toggle('ok', ok); inp.classList.toggle('bad', !ok);
+      if (ok) { btn.disabled = inp.disabled = true; h.hidden = true; res(n === 1); }
+      else if (n >= tries) { btn.disabled = inp.disabled = true; h.hidden = false; h.innerHTML = `Richtig wäre: <b>${fmt(answer, 4)} ${chem(unit)}</b>${hint ? '<br>' + hint : ''}`; setTimeout(() => res(false), 50); }
+      else { h.hidden = false; h.innerHTML = hint ? 'Noch nicht. Tipp: ' + hint : 'Noch nicht – prüfe deine Rechnung.'; inp.select(); }
+    };
+    btn.onclick = check; inp.onkeydown = e => { if (e.key === 'Enter') check(); };
+    setTimeout(() => inp.focus({ preventScroll: true }), 60);
+  });
+}
+/* Auswahl-Buttons: Promise<{i, ok}> */
+function askChoice(box, options, correct, { cols } = {}) {
+  return new Promise(res => {
+    box.innerHTML = `<div class="opts" ${cols ? `style="grid-template-columns:repeat(${cols},1fr)"` : ''}>` +
+      options.map((o, i) => `<button class="opt" data-i="${i}">${chem(o)}</button>`).join('') + '</div>';
+    $$('.opt', box).forEach(b => b.onclick = () => {
+      const i = +b.dataset.i, ok = i === correct;
+      $$('.opt', box).forEach(x => { x.disabled = true; if (+x.dataset.i === correct) x.classList.add('right'); });
+      if (!ok) b.classList.add('wrong');
+      res({ i, ok });
+    });
+  });
+}
+/* Universalindikator-Farbe für pH 0–14 */
+const UI_COL = ['#B71C1C', '#D32F2F', '#E53935', '#F4511E', '#FB8C00', '#FDD835', '#C0CA33', '#7CB342', '#43A047', '#00897B', '#039BE5', '#1E88E5', '#3949AB', '#5E35B1', '#4A148C'];
+function uiColor(ph) { const p = Math.max(0, Math.min(14, ph)), a = Math.floor(p), b = Math.min(14, a + 1), t = p - a; return mix(UI_COL[a], UI_COL[b], t); }
+function mix(c1, c2, t) { const h = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)); const A = h(c1), B = h(c2); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); }
+</script>
+<script>/* Spiel 3: Protonen-Pingpong – Säure = Protonendonator, Base = Protonenakzeptor (SB S. 324/325) */
+// [Edukt 1, Edukt 2, Produkt 1, Produkt 2, Index Donator (0/1)]
+const R = [
+  ['HCl', 'H_2O', 'H_3O^+', 'Cl^−', 0], ['NH_3', 'H_2O', 'NH_4^+', 'OH^−', 1], ['HCl', 'NH_3', 'NH_4^+', 'Cl^−', 0],
+  ['HNO_3', 'H_2O', 'H_3O^+', 'NO_3^−', 0], ['H_3O^+', 'OH^−', 'H_2O', 'H_2O', 0], ['HBr', 'H_2O', 'H_3O^+', 'Br^−', 0],
+  ['H_2O', 'NH_3', 'OH^−', 'NH_4^+', 0], ['HCl', 'OH^−', 'H_2O', 'Cl^−', 0], ['NH_4^+', 'OH^−', 'NH_3', 'H_2O', 0],
+  ['H_2SO_4', 'H_2O', 'H_3O^+', 'HSO_4^−', 0], ['OH^−', 'HNO_3', 'H_2O', 'NO_3^−', 1], ['HI', 'H_2O', 'H_3O^+', 'I^−', 0]];
+const COL = { 'H_3O^+': '#C25B7A', 'OH^−': '#5E8CA8', 'H_2O': '#FFFFFF', 'NH_3': '#A67C69', 'NH_4^+': '#A67C69', 'HCl': '#D3962A', 'HNO_3': '#D3962A', 'HBr': '#D3962A', 'HI': '#D3962A', 'H_2SO_4': '#D3962A' };
+
+function renderMenu() {
+  G.menu([
+    { n: 1, title: 'Wer gibt das Proton ab?', sub: 'Tippe auf den Protonendonator (die Säure)', color: 'var(--rose)', start: () => play(1) },
+    { n: 2, title: 'Wer gibt – wer nimmt?', sub: 'Erst den Donator, dann den Akzeptor antippen', color: 'var(--blue)', start: () => play(2) },
+    { n: 3, title: 'Profi: Was entsteht?', sub: 'Wähle die richtigen Produkte', color: 'var(--slate)', start: () => play(3) }]);
+}
+
+const ball = (f, i, cls = '') => {
+  const c = COL[f] || '#ECE2CD', light = c === '#FFFFFF' || c === '#ECE2CD';
+  return `<button class="ball ${cls}" data-i="${i}" style="background:${c};color:${light ? '#3E2A2A' : '#fff'};border:3px solid ${light ? '#4A3B36' : c}">${chem(f)}</button>`;
+};
+const style = `<style>.ball{min-width:150px;height:110px;border-radius:60px;font-family:var(--f-head);font-size:34px;font-weight:600;padding:0 18px;
+  box-shadow:var(--shadow);transition:transform .15s}.ball:hover{transform:scale(1.04)}.ball.sel{outline:5px solid #6F9E5A;outline-offset:4px}
+  .ball.no{outline:5px solid #C25B7A;outline-offset:4px}.eq{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin:20px 0}
+  .op{font-family:var(--f-head);font-size:40px;color:var(--ink2)}.proton{position:fixed;z-index:30;width:54px;height:54px;border-radius:50%;background:#C25B7A;color:#fff;
+  display:grid;place-items:center;font-family:var(--f-head);font-weight:700;font-size:20px;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .9s cubic-bezier(.3,1.4,.5,1)}
+  .role{display:block;font-family:var(--f-body);font-size:14px;font-weight:700;margin-top:6px}</style>`;
+
+async function fly(from, to) {
+  const a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
+  const p = document.createElement('div'); p.className = 'proton'; p.innerHTML = 'H<sup>+</sup>';
+  p.style.left = a.left + a.width / 2 - 27 + 'px'; p.style.top = a.top - 30 + 'px'; document.body.appendChild(p);
+  await sleep(30); p.style.transform = `translate(${b.left - a.left}px, ${b.top - a.top - 10}px)`;
+  await sleep(1000); p.remove();
+}
+function tapOne(sel) { return new Promise(r => $$(sel).forEach(b => b.onclick = () => r(b))); }
+
+async function play(level) {
+  const list = shuffle(R).slice(0, 10), res = [];
+  let right = 0;
+  G.show('spiel');
+  for (let n = 0; n < list.length; n++) {
+    const [e1, e2, p1, p2, d] = list[n], a = 1 - d;
+    const prompt = level === 1 ? 'Tippe auf das Teilchen, das das Proton H<sup>+</sup> <b>abgibt</b>.' : level === 2 ? 'Tippe erst auf den <b>Donator</b>, dann auf den <b>Akzeptor</b>.'
+      : 'Wer gibt, wer nimmt – und was entsteht? Wähle die Produkte.';
+    $('#spiel').innerHTML = style + `<div class="progress"></div><p class="q">${prompt}</p>
+      <div class="card"><div class="eq">${ball(e1, 0)}<span class="op">+</span>${ball(e2, 1)}<span class="op">→</span>
+      <span id="prod">${level === 3 ? '<span class="op">?</span>' : ball(p1, 2, 'x') + '<span class="op">+</span>' + ball(p2, 3, 'x')}</span></div></div>
+      <div id="ch" style="margin-top:14px"></div><div class="fb" id="fb"></div>`;
+    G.progress($('.progress'), list.length, n, res);
+    $$('.ball.x').forEach(b => b.disabled = true);
+    let ok;
+    if (level === 1) {
+      const b = await tapOne('.ball:not(.x)'); ok = +b.dataset.i === d;
+      b.classList.add(ok ? 'sel' : 'no');
+      await fly($$('.ball')[d], $$('.ball')[a]);
+    } else if (level === 2) {
+      const b1 = await tapOne('.ball:not(.x)'); b1.classList.add('sel'); b1.insertAdjacentHTML('beforeend', '<span class="role">Donator?</span>');
+      const b2 = await tapOne('.ball:not(.x):not(.sel)'); b2.classList.add('sel'); b2.insertAdjacentHTML('beforeend', '<span class="role">Akzeptor?</span>');
+      ok = +b1.dataset.i === d && +b2.dataset.i === a;
+      if (!ok) { b1.classList.replace('sel', 'no'); b2.classList.replace('sel', 'no'); }
+      await fly($$('.ball')[d], $$('.ball')[a]);
+    } else {
+      const same = r => [r[2], r[3]].sort().join() === [p1, p2].sort().join();
+      const wrong1 = pick(R.filter(r => !same(r))), wrong2 = [e1, e2];
+      const opts = shuffle([[p1, p2], [wrong1[2], wrong1[3]], wrong2]).map(o => chem(o[0]) + ' + ' + chem(o[1]));
+      const corr = opts.indexOf(chem(p1) + ' + ' + chem(p2));
+      $('#ch').innerHTML = `<div class="opts">${opts.map((o, i) => `<button class="opt" data-i="${i}" style="font-size:24px;text-align:center">${o}</button>`).join('')}</div>`;
+      const b = await tapOne('#ch .opt'); ok = +b.dataset.i === corr;
+      $$('#ch .opt').forEach(x => { x.disabled = true; if (+x.dataset.i === corr) x.classList.add('right'); });
+      if (!ok) b.classList.add('wrong');
+      $('#prod').innerHTML = ball(p1, 2, 'x') + '<span class="op">+</span>' + ball(p2, 3, 'x');
+      await fly($$('.ball')[d], $$('.ball')[a]);
+    }
+    res.push(ok); if (ok) right++;
+    const D = chem(list[n][d]), A = chem(list[n][a]);
+    await G.feedback($('#fb'), ok, `<b>${D}</b> gibt ein Proton ab: <b>Protonendonator</b> (Säure). <b>${A}</b> nimmt es auf: <b>Protonenakzeptor</b> (Base).`
+      + (list[n].includes('H_2O') && level > 1 ? ' Wasser kann übrigens beides!' : ''));
+  }
+  const st = G.starsFor(right, list.length); G.addStars(st);
+  G.endScreen({ title: `${right} von ${list.length} richtig`, text: 'Säure = Protonendonator (gibt H<sup>+</sup> ab) · Base = Protonenakzeptor (nimmt H<sup>+</sup> auf).',
+    stars: st, level, again: () => play(level), next: level < 3 ? () => play(level + 1) : null });
+}
+renderMenu();
+</script>
+</body>
+</html>
